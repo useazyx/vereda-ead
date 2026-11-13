@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum Role {
+  STUDENT
+  ADMIN
+}
+model User {
+  id String @id @default(cuid())
+  full_name String
+  email String @unique
+  password_hash String
+  role Role @default(STUDENT)
+  created_at DateTime @default(now())
+  enrollments Enrollment[]
+}
+model Course {
+  id String @id @default(cuid())
+  title String
+  slug String @unique
+  description String
+  category String
+  level String @default("Iniciante")
+  instructor String
+  duration_minutes Int
+  image String @default("/images/technology.jpg")
+  published Boolean @default(false)
+  created_at DateTime @default(now())
+  lessons Lesson[]
+  questions Question[]
+  enrollments Enrollment[]
+}
+model Lesson {
+  id String @id @default(cuid())
+  course_id String
+  course Course @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  title String
+  module_title String
+  position Int
+  duration_minutes Int
+  content String
+  video_url String?
+  completions Completion[]
+  @@unique([course_id, position])
+}
+model Question {
+  id String @id @default(cuid())
+  course_id String
+  course Course @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  prompt String
+  options String[]
+  correct_index Int
+  explanation String
+}
+model Enrollment {
+  id String @id @default(cuid())
+  user_id String
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  course_id String
+  course Course @relation(fields: [course_id], references: [id], onDelete: Restrict)
+  enrolled_at DateTime @default(now())
+  completions Completion[]
+  attempts Attempt[]
+  certificate Certificate?
+  @@unique([user_id, course_id])
+}
+model Completion {
+  id String @id @default(cuid())
+  enrollment_id String
+  enrollment Enrollment @relation(fields: [enrollment_id], references: [id], onDelete: Cascade)
+  lesson_id String
+  lesson Lesson @relation(fields: [lesson_id], references: [id], onDelete: Cascade)
+  completed_at DateTime @default(now())
+  @@unique([enrollment_id, lesson_id])
+}
+model Attempt {
+  id String @id @default(cuid())
+  enrollment_id String
+  enrollment Enrollment @relation(fields: [enrollment_id], references: [id], onDelete: Cascade)
+  score Int
+  created_at DateTime @default(now())
+}
+model Certificate {
+  id String @id @default(uuid())
+  enrollment_id String @unique
+  enrollment Enrollment @relation(fields: [enrollment_id], references: [id], onDelete: Cascade)
+  student_name String
+  course_title String
+  duration_minutes Int
+  issued_at DateTime @default(now())
+}
