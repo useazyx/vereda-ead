@@ -10,10 +10,17 @@ import { hash } from "bcryptjs"
 import { prisma } from "../../config/prisma.js"
 import { USER_SELECT } from "../../config/auth.js"
 
-interface RegisterRequest { full_name: string; email: string; password: string }
+interface RegisterRequest {
+  full_name: string
+  email: string
+  password: string
+}
 export class RegisterService {
   async execute(data: RegisterRequest) {
     const password_hash = await hash(data.password, 12)
-    return prisma.user.create({ data: { full_name: data.full_name, email: data.email, password_hash }, select: USER_SELECT })
+    return prisma.user.create({
+      data: { full_name: data.full_name, email: data.email, password_hash },
+      select: USER_SELECT,
+    })
   }
 }

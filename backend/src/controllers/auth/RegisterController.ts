@@ -11,7 +11,11 @@ import { z } from "zod"
 import { RegisterService } from "../../services/auth/RegisterService.js"
 import { setSession } from "../../config/auth.js"
 
-const REGISTER_SCHEMA = z.object({ full_name: z.string().trim().min(3).max(100), email: z.email().trim().toLowerCase().max(200), password: z.string().min(8).max(72) })
+const REGISTER_SCHEMA = z.object({
+  full_name: z.string().trim().min(3).max(100),
+  email: z.email().trim().toLowerCase().max(200),
+  password: z.string().min(8).max(72),
+})
 export class RegisterController {
   async handle(request: FastifyRequest, reply: FastifyReply) {
     const user = await new RegisterService().execute(REGISTER_SCHEMA.parse(request.body))

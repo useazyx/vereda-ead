@@ -11,7 +11,9 @@ import { z } from "zod"
 import { ListCoursesService } from "../../services/courses/ListCoursesService.js"
 export class ListCoursesController {
   async handle(request: FastifyRequest) {
-    const data = z.object({ q: z.string().max(150).optional(), category: z.string().max(80).optional() }).parse(request.query)
+    const data = z
+      .object({ q: z.string().max(150).optional(), category: z.string().max(80).optional() })
+      .parse(request.query)
     return new ListCoursesService().execute(data)
   }
 }

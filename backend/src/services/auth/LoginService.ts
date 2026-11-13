@@ -14,8 +14,12 @@ export class LoginService {
   async execute(data: { email: string; password: string }) {
     const user = await prisma.user.findUnique({ where: { email: data.email } })
     // Faz a comparação mesmo sem usuário, pra não diferenciar a conta pelo tempo.
-    const valid = await compare(data.password, user?.password_hash ?? "$2b$12$C6UzMDM.H6dfI/f/IKcEe.5VPMQhIzFaLG3KFvoL6O38f0q1R5CkK")
-    if (!user || !valid) throw new AppError(401, "InvalidCredentials", "E-mail ou senha incorretos.")
+    const valid = await compare(
+      data.password,
+      user?.password_hash ?? "$2b$12$C6UzMDM.H6dfI/f/IKcEe.5VPMQhIzFaLG3KFvoL6O38f0q1R5CkK",
+    )
+    if (!user || !valid)
+      throw new AppError(401, "InvalidCredentials", "E-mail ou senha incorretos.")
     const { password_hash: _, ...profile } = user
     return profile
   }

@@ -15,7 +15,10 @@ import pg from "pg"
 // O primeiro uso já deixa o ambiente local pronto sem reaproveitar uma chave fixa.
 if (!existsSync(".env")) {
   const template = readFileSync(".env.example", "utf8")
-  writeFileSync(".env", template.replace("JWT_SECRET=", `JWT_SECRET=${randomBytes(48).toString("hex")}`))
+  writeFileSync(
+    ".env",
+    template.replace("JWT_SECRET=", `JWT_SECRET=${randomBytes(48).toString("hex")}`),
+  )
   console.log("✅ Ambiente local criado.")
 }
 config({ quiet: true })
@@ -29,7 +32,9 @@ try {
   const existing = await client.query("SELECT 1 FROM pg_database WHERE datname = $1", [database])
   if (!existing.rowCount) await client.query(`CREATE DATABASE "${database}"`)
   await client.end()
-  execFileSync(process.execPath, ["node_modules/prisma/build/index.js", "migrate", "deploy"], { stdio: "inherit" })
+  execFileSync(process.execPath, ["node_modules/prisma/build/index.js", "migrate", "deploy"], {
+    stdio: "inherit",
+  })
   execFileSync(process.execPath, ["--import", "tsx", "prisma/seed.ts"], { stdio: "inherit" })
 } catch {
   await client.end().catch(() => {})

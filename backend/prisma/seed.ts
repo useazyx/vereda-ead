@@ -16,18 +16,47 @@ try {
   // As contas são locais para apresentação. Em produção, o seed não cria acessos conhecidos.
   if (process.env.NODE_ENV !== "production") {
     const password_hash = await hash("Vereda@2026", 12)
-    for (const profile of [{ email: "admin@vereda.local", full_name: "Administração Vereda", role: "ADMIN" as const }, { email: "aluno@vereda.local", full_name: "Estudante Vereda", role: "STUDENT" as const }]) {
-      await prisma.user.upsert({ where: { email: profile.email }, update: {}, create: { ...profile, password_hash } })
+    for (const profile of [
+      { email: "admin@vereda.local", full_name: "Administração Vereda", role: "ADMIN" as const },
+      { email: "aluno@vereda.local", full_name: "Estudante Vereda", role: "STUDENT" as const },
+    ]) {
+      await prisma.user.upsert({
+        where: { email: profile.email },
+        update: {},
+        create: { ...profile, password_hash },
+      })
     }
   }
   for (const item of courses) {
     const { lessons, questions, ...data } = item
     // Não sobrescreve as alterações feitas pela administração em inicializações futuras.
-    await prisma.course.upsert({ where: { slug: data.slug }, update: {}, create: {
-      ...data, published: true,
-      lessons: { create: lessons.map(([title, module_title, content], index) => ({ title, module_title, content, position: index + 1, duration_minutes: data.duration_minutes / lessons.length })) },
-      questions: { create: questions.map(question => ({ prompt: question[0] as string, options: question[1] as string[], correct_index: question[2] as number, explanation: question[3] as string })) },
-    } })
+    await prisma.course.upsert({
+      where: { slug: data.slug },
+      update: {},
+      create: {
+        ...data,
+        published: true,
+        lessons: {
+          create: lessons.map(([title, module_title, content], index) => ({
+            title,
+            module_title,
+            content,
+            position: index + 1,
+            duration_minutes: data.duration_minutes / lessons.length,
+          })),
+        },
+        questions: {
+          create: questions.map((question) => ({
+            prompt: question[0] as string,
+            options: question[1] as string[],
+            correct_index: question[2] as number,
+            explanation: question[3] as string,
+          })),
+        },
+      },
+    })
   }
   console.log("✅ Cursos e contas de demonstração disponíveis.")
-} finally { await prisma.$disconnect() }
+} finally {
+  await prisma.$disconnect()
+}

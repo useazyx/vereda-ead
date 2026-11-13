@@ -10,8 +10,21 @@ import { prisma } from "../../config/prisma.js"
 export class ListCoursesService {
   async execute(data: { q?: string; category?: string }) {
     return prisma.course.findMany({
-      where: { published: true, ...(data.category ? { category: data.category } : {}), ...(data.q ? { OR: [{ title: { contains: data.q, mode: "insensitive" } }, { description: { contains: data.q, mode: "insensitive" } }] } : {}) },
-      include: { _count: { select: { lessons: true, enrollments: true } } }, orderBy: { created_at: "asc" }, take: 100,
+      where: {
+        published: true,
+        ...(data.category ? { category: data.category } : {}),
+        ...(data.q
+          ? {
+              OR: [
+                { title: { contains: data.q, mode: "insensitive" } },
+                { description: { contains: data.q, mode: "insensitive" } },
+              ],
+            }
+          : {}),
+      },
+      include: { _count: { select: { lessons: true, enrollments: true } } },
+      orderBy: { created_at: "asc" },
+      take: 100,
     })
   }
 }
