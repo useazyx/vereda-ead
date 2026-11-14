@@ -123,7 +123,7 @@ export function Catalog() {
               setSearch("")
             }}
           >
-            Resultados para “{search}” <X size={14} />
+            Resultados para &quot;{search}&quot; <X size={14} />
           </button>
         )}
         {loading ? (
