@@ -93,3 +93,8 @@ model Certificate {
   duration_minutes Int
   issued_at DateTime @default(now())
 }
+
+model SeedState {
+  id String @id
+  created_at DateTime @default(now())
+}

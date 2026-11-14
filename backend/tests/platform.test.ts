@@ -232,3 +232,96 @@ test("logout apaga cookie e matrícula inválida não cria registro", async () =
   assert.equal(logout.statusCode, 200)
   assert.ok(logout.cookies.some((c) => c.name === "session" && c.value === ""))
 })
+
+test("nota abaixo de 70% não aprova por arredondamento", async () => {
+  const student = await prisma.user.findUniqueOrThrow({ where: { email } })
+  const course = await prisma.course.create({
+    data: {
+      title: "Limite de aprovação",
+      slug: `limite-${Date.now()}`,
+      description: "Teste do limite exato da avaliação",
+      category: "Tecnologia",
+      instructor: "Equipe Vereda",
+      duration_minutes: 30,
+      published: true,
+      lessons: {
+        create: {
+          title: "Aula única",
+          module_title: "Módulo",
+          position: 1,
+          duration_minutes: 30,
+          content: "Conteúdo para verificar a conclusão.",
+        },
+      },
+      questions: {
+        create: Array.from({ length: 23 }, (_, i) => ({
+          prompt: `Questão de verificação ${i}`,
+          options: ["Correta", "Incorreta"],
+          correct_index: 0,
+          explanation: "A primeira alternativa está correta.",
+        })),
+      },
+    },
+    include: { lessons: true, questions: true },
+  })
+  try {
+    const enrollment = await prisma.enrollment.create({
+      data: {
+        user_id: student.id,
+        course_id: course.id,
+        completions: { create: { lesson_id: course.lessons[0].id } },
+      },
+    })
+    const response = await call("POST", `/courses/${course.id}/assessment`, {
+      answers: course.questions.map((question, i) => ({
+        question_id: question.id,
+        answer_index: i < 16 ? 0 : 1,
+      })),
+    })
+    assert.equal(response.statusCode, 200)
+    assert.equal(response.json().passed, false)
+    assert.equal(response.json().score, 69)
+    assert.equal(await prisma.certificate.count({ where: { enrollment_id: enrollment.id } }), 0)
+  } finally {
+    await prisma.enrollment.deleteMany({ where: { course_id: course.id } })
+    await prisma.course.delete({ where: { id: course.id } })
+  }
+})
+
+test("gestão impede criar mais questões do que a avaliação aceita", async () => {
+  const course = await prisma.course.create({
+    data: {
+      title: "Limite de questões",
+      slug: `questoes-${Date.now()}`,
+      description: "Teste do limite de questões por curso",
+      category: "Tecnologia",
+      instructor: "Equipe Vereda",
+      duration_minutes: 30,
+      questions: {
+        create: Array.from({ length: 100 }, (_, i) => ({
+          prompt: `Questão de verificação ${i}`,
+          options: ["Sim", "Não"],
+          correct_index: 0,
+          explanation: "A primeira alternativa é correta.",
+        })),
+      },
+    },
+  })
+  try {
+    const response = await call(
+      "POST",
+      `/admin/courses/${course.id}/questions`,
+      {
+        prompt: "Uma questão além do limite?",
+        options: ["Sim", "Não"],
+        correct_index: 0,
+        explanation: "Não pode ultrapassar cem questões.",
+      },
+      adminCookie,
+    )
+    assert.equal(response.statusCode, 400)
+    assert.equal(await prisma.question.count({ where: { course_id: course.id } }), 100)
+  } finally {
+    await prisma.course.delete({ where: { id: course.id } })
+  }
+})

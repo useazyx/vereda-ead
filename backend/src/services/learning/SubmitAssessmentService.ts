@@ -1,9 +1,10 @@
 /**
  * SubmitAssessmentService.ts - Rotinas de learning da plataforma Vereda
  * Feito por: Arthur Roberto Weege Pontes, Lucas Alves e Felipe Moreira Silva
- * Versão: 1.0.0
+ * Versão: 1.0.1
  * Data: 2026-11-13
  * Alterações:
+ * - v1.0.1 (2026-11-13): Preserva o limite mínimo de aprovação sem arredondar para cima
  * - v1.0.0 (2026-11-13): Implementação inicial
  */
 import { prisma } from "../../config/prisma.js"
@@ -50,7 +51,7 @@ export class SubmitAssessmentService {
           correct_index: question.correct_index,
         }
       })
-      const score = Math.round(
+      const score = Math.floor(
         (feedback.filter((f) => f.correct).length / course.questions.length) * 100,
       )
       const passed = score >= 70

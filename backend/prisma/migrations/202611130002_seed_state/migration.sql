@@ -1,0 +1,5 @@
+CREATE TABLE "SeedState" (
+    "id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "SeedState_pkey" PRIMARY KEY ("id")
+);

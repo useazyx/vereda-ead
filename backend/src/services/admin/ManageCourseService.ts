@@ -1,9 +1,10 @@
 /**
  * ManageCourseService.ts - Rotinas de admin da plataforma Vereda
  * Feito por: Arthur Roberto Weege Pontes, Lucas Alves e Felipe Moreira Silva
- * Versão: 1.0.0
+ * Versão: 1.0.1
  * Data: 2026-11-13
  * Alterações:
+ * - v1.0.1 (2026-11-13): Limita a avaliação a cem questões
  * - v1.0.0 (2026-11-13): Implementação inicial
  */
 import type { Prisma } from "@prisma/client"
@@ -25,6 +26,13 @@ export class ManageCourseService {
         include: { _count: { select: { enrollments: true, lessons: true, questions: true } } },
       })
       if (!course) throw new AppError(404, "CourseNotFound", "Curso não encontrado.")
+      if (action === "question" && !item_id && course._count.questions >= 100) {
+        throw new AppError(
+          400,
+          "QuestionLimit",
+          "Cada curso pode ter até 100 questões na avaliação.",
+        )
+      }
       if (action !== "update" && course._count.enrollments > 0)
         throw new AppError(
           409,
