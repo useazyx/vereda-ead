@@ -15,6 +15,22 @@ test.afterAll(async () => {
   await prisma.$disconnect()
 })
 
+for (const host of ["localhost", "127.0.0.1"]) {
+  for (const profile of ["admin", "aluno"]) {
+    test(`login de ${profile} em ${host}`, async ({ page }) => {
+      await page.goto(`http://${host}:5173/entrar`)
+      await page
+        .getByRole("textbox", { name: "E-mail", exact: true })
+        .fill(`${profile}@vereda.local`)
+      await page.getByLabel("Senha", { exact: true }).fill("Vereda@2026")
+      await page.getByRole("button", { name: "Entrar na minha conta", exact: true }).click()
+      await expect(page).toHaveURL(/painel|gestao/)
+      await page.reload()
+      await expect(page.getByRole("button", { name: "Sair da conta" })).toBeVisible()
+    })
+  }
+}
+
 test("catálogo filtra, busca e funciona em desktop e celular", async ({ page }) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))

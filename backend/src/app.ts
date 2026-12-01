@@ -1,9 +1,10 @@
 /**
  * app.ts - Rotinas de src da plataforma Vereda
- * Feito por: Arthur Roberto Weege Pontes, Lucas Alves e Felipe Moreira Silva
- * Versão: 1.0.0
- * Data: 2026-11-13
+ * Feito por: Arthur Roberto Weege Pontes, Lucas Alves e Guilherme Silveira
+ * Versão: 1.0.1
+ * Data: 2026-12-01
  * Alterações:
+ * - v1.0.1 (2026-12-01): Aceita os dois endereços locais no desenvolvimento
  * - v1.0.0 (2026-11-13): Implementação inicial
  */
 import "dotenv/config"
@@ -36,12 +37,25 @@ export async function buildApp() {
       message: "Muitas tentativas. Aguarde um minuto e tente novamente.",
     }),
   })
+  const appOrigin = process.env.APP_ORIGIN ?? "http://localhost:5173"
+  const allowedOrigins = new Set([appOrigin])
+  // O Vite usa 127.0.0.1; o README usa localhost. A porta continua restrita.
+  if (process.env.NODE_ENV !== "production") {
+    const localOrigin = new URL(appOrigin)
+    if (
+      localOrigin.protocol === "http:" &&
+      ["localhost", "127.0.0.1"].includes(localOrigin.hostname)
+    ) {
+      localOrigin.hostname = localOrigin.hostname === "localhost" ? "127.0.0.1" : "localhost"
+      allowedOrigins.add(localOrigin.origin)
+    }
+  }
   app.addHook("onRequest", async (request) => {
     const origin = request.headers.origin
     if (
       origin &&
       !["GET", "HEAD", "OPTIONS"].includes(request.method) &&
-      origin !== (process.env.APP_ORIGIN ?? "http://localhost:5173")
+      !allowedOrigins.has(origin)
     )
       throw new AppError(403, "InvalidOrigin", "Origem da solicitação não autorizada.")
   })
