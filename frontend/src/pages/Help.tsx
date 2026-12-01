@@ -83,7 +83,7 @@ export function Help() {
             <br />
             Lucas Alves
             <br />
-            Felipe Moreira Silva
+            Guilherme Silveira
           </p>
         </div>
         <Link className="button secondary" to="/validar">

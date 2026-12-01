@@ -1,6 +1,6 @@
 /**
  * content.ts - Rotinas de prisma da plataforma Vereda
- * Feito por: Arthur Roberto Weege Pontes, Lucas Alves e Felipe Moreira Silva
+ * Feito por: Arthur Roberto Weege Pontes, Lucas Alves e Guilherme Silveira
  * Versão: 1.0.0
  * Data: 2026-11-13
  * Alterações:
@@ -185,7 +185,7 @@ export const courses = [
     slug: "dados-com-sql",
     title: "Dados sem mistério: comece com SQL",
     category: "Tecnologia",
-    instructor: "Felipe Moreira Silva",
+    instructor: "Guilherme Silveira",
     image: "/images/data.jpg",
     duration_minutes: 90,
     description:
@@ -303,7 +303,7 @@ export const courses = [
     slug: "aprender-com-autonomia",
     title: "Aprender a aprender, no seu ritmo",
     category: "Desenvolvimento pessoal",
-    instructor: "Felipe Moreira Silva",
+    instructor: "Guilherme Silveira",
     image: "/images/study.jpg",
     duration_minutes: 45,
     description:

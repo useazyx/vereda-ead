@@ -29,6 +29,8 @@ npm run dev
 
 Abra **http://localhost:5173**. A API atende em **http://localhost:3333/api**.
 
+Em desenvolvimento, também é possível abrir **http://127.0.0.1:5173**, endereço exibido pelo Vite. Os dois endereços locais são aceitos na porta definida por `APP_ORIGIN`. Em produção, apenas a origem configurada é autorizada.
+
 O backend cria o `.env` com uma chave aleatória quando o arquivo não existe, prepara o banco e aplica as migrações. O catálogo inicial possui seis cursos, dezoito aulas e dezoito questões. Reiniciar preserva as alterações da administração e o progresso dos alunos.
 
 | Perfil | E-mail | Senha de demonstração |
@@ -64,6 +66,6 @@ O GitHub Actions executa os testes com PostgreSQL separado e navegador Chromium.
 
 ## Autores
 
-Arthur Roberto Weege Pontes, Lucas Alves e Felipe Moreira Silva.
+Arthur Roberto Weege Pontes, Lucas Alves e Guilherme Silveira.
 
 Projeto desenvolvido para a atividade **Plataforma EaD: Entrega final**, com prazo em 2 de dezembro de 2026. Código sob licença MIT; imagens e fontes seguem as licenças indicadas nos créditos.

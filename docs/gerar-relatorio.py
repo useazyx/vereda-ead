@@ -64,7 +64,7 @@ def footer(canvas, doc):
 story = [Spacer(1, 40), Paragraph("vereda.", styles["cover_brand"]),
     Paragraph("Relatório operacional<br/>da plataforma EaD", styles["cover_title"]),
     Paragraph("Conhecimento para ir além.", styles["cover_text"]), Spacer(1, 50),
-    Paragraph("Arthur Roberto Weege Pontes<br/>Lucas Alves<br/>Felipe Moreira Silva", styles["cover_text"]),
+    Paragraph("Arthur Roberto Weege Pontes<br/>Lucas Alves<br/>Guilherme Silveira", styles["cover_text"]),
     Spacer(1, 32), Paragraph("Plataforma EaD: Entrega final<br/>Prazo de entrega: 2 de dezembro de 2026, às 23h59", styles["cover_text"]),
     Paragraph('<a href="https://github.com/useazyx/vereda-ead" color="#d5e9ae">github.com/useazyx/vereda-ead</a>', styles["cover_text"]),
     Paragraph("Versão 1.0.0<br/>13 de novembro de 2026", styles["cover_text"])]
@@ -128,6 +128,6 @@ while i < len(lines):
     i += 1
 
 pdf = SimpleDocTemplate(str(ROOT / "relatorio-operacional.pdf"), pagesize=A4, rightMargin=50, leftMargin=50, topMargin=48, bottomMargin=60,
-    title="Vereda - Relatório operacional", author="Arthur Roberto Weege Pontes, Lucas Alves e Felipe Moreira Silva", subject="Plataforma EaD: Entrega final")
+    title="Vereda - Relatório operacional", author="Arthur Roberto Weege Pontes, Lucas Alves e Guilherme Silveira", subject="Plataforma EaD: Entrega final")
 pdf.build(story, onFirstPage=footer, onLaterPages=footer)
 print("Relatório gerado em docs/relatorio-operacional.pdf")

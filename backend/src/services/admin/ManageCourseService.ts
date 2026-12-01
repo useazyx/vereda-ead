@@ -1,6 +1,6 @@
 /**
  * ManageCourseService.ts - Rotinas de admin da plataforma Vereda
- * Feito por: Arthur Roberto Weege Pontes, Lucas Alves e Felipe Moreira Silva
+ * Feito por: Arthur Roberto Weege Pontes, Lucas Alves e Guilherme Silveira
  * Versão: 1.0.1
  * Data: 2026-11-13
  * Alterações:

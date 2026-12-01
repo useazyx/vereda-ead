@@ -1,6 +1,6 @@
 /**
  * create-admin.ts - Cria o primeiro acesso administrativo fora da demonstração
- * Feito por: Arthur Roberto Weege Pontes, Lucas Alves e Felipe Moreira Silva
+ * Feito por: Arthur Roberto Weege Pontes, Lucas Alves e Guilherme Silveira
  * Versão: 1.0.0
  * Data: 2026-11-13
  * Alterações:

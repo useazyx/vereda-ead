@@ -2,7 +2,7 @@
 
 Relatório operacional da plataforma de ensino a distância
 
-Autores: Arthur Roberto Weege Pontes, Lucas Alves e Felipe Moreira Silva.
+Autores: Arthur Roberto Weege Pontes, Lucas Alves e Guilherme Silveira.
 
 Atividade: Plataforma EaD: Entrega final. Prazo: 2 de dezembro de 2026, às 23h59.
 
@@ -208,4 +208,4 @@ A entrega é composta por código-fonte, migrações, conteúdo inicial, testes,
 
 Repositório do projeto: https://github.com/useazyx/vereda-ead
 
-Autores: Arthur Roberto Weege Pontes, Lucas Alves e Felipe Moreira Silva.
+Autores: Arthur Roberto Weege Pontes, Lucas Alves e Guilherme Silveira.
